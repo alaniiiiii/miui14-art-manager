@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>miui14美化模块</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>miui14美化模块</h1>
+  <p class="sub">指纹图标 · 充电动画 · 开机动画 · 充电音效</p>
+  <button id="themeBtn" type="button">跟随系统</button>
+  <button id="logBtn" type="button">日志: 关</button>
+  <p class="sub" id="rominfo"></p>
+</header>
+
+<div class="mnt-bar">
+  <span id="mntStatus" class="mnt-status">检测中...</span>
+  <button id="logToggle" type="button">检测日志</button>
+</div>
+<div id="mntLogWrap" class="mnt-log-wrap" hidden>
+  <div class="mnt-log-head">
+    <span>挂载检测日志</span>
+    <button id="logCopy" type="button">复制</button>
+  </div>
+  <pre id="mntLog"></pre>
+</div>
+
+<main>
+  <section class="notice">
+    <b>兼容性说明</b><br>
+    MIUI14：四类完全生效。<br>
+    澎湃OS：开机动画已自动适配挂载路径，可正常生效；指纹图标/充电动画依赖皮肤资源是否适配澎湃，MIUI14 资源在澎湃上可能不生效（无报错但无效果）。
+  </section>
+
+  <section class="card" id="sec-zhiwen">
+    <div class="card-head">
+      <span class="icon">🔒</span>
+      <div class="titles"><h2>指纹图标</h2><p>切换后自动重启 SystemUI，需重启才能完全生效</p></div>
+    </div>
+    <div class="skins" data-cat="zhiwen"></div>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="customStyle()">自定义样式</button>
+      <button class="btn ghost" onclick="customEffect()">自定义特效</button>
+      <button class="btn ghost" onclick="doAction('zhiwen','clear')">恢复默认</button>
+    </div>
+  </section>
+
+  <section class="card" id="sec-charge">
+    <div class="card-head">
+      <span class="icon">⚡</span>
+      <div class="titles"><h2>充电动画</h2><p>RRO Overlay，启用/停用免重启秒切</p></div>
+    </div>
+    <div class="skins" data-cat="charge"></div>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="customCharge()">自定义动画(MP4)</button>
+      <button class="btn ghost" onclick="doAction('charge','disable')">停用充电动画</button>
+    </div>
+  </section>
+
+  <section class="card" id="sec-boot">
+    <div class="card-head">
+      <span class="icon">🎬</span>
+      <div class="titles"><h2>开机动画</h2><p>文件热切换，下次开机生效</p></div>
+    </div>
+    <div class="skins" data-cat="boot"></div>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="customBoot()">自定义动画(帧图)</button>
+      <button class="btn ghost" onclick="doAction('boot','clear')">恢复系统默认</button>
+    </div>
+  </section>
+
+  <section class="card" id="sec-sound">
+    <div class="card-head">
+      <span class="icon">🔊</span>
+      <div class="titles"><h2>充电音效</h2><p>可选整套音效，也可单独替换其中任意一个；支持 OGG / MP3 / M4A</p></div>
+    </div>
+    <div class="skins" data-cat="sound"></div>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="uploadSound('charging')">自定义充电音</button>
+      <button class="btn ghost" onclick="uploadSound('disconnect')">自定义断开音</button>
+      <button class="btn ghost" onclick="uploadSound('lock')">自定义锁屏音</button>
+      <button class="btn ghost" onclick="uploadSound('lowbattery')">自定义低电量音</button>
+      <button class="btn ghost" onclick="uploadSound('boot')">自定义开机音</button>
+    </div>
+    <button class="btn ghost" onclick="doAction('sound','clear')">恢复默认音效</button>
+  </section>
+  <section class="card" id="sec-diag" style="display:none"></section>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="loading" class="loading"><div class="spinner"></div></div>
+
+<script src="previews.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

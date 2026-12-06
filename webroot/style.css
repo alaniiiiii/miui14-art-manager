@@ -199,6 +199,20 @@ header .sub { color: var(--text-dim); font-size: 13px; margin-top: 4px; width: c
 /* 指纹分类的分组小标题 */
 .group-label{grid-column:1 / -1;font-size:12px;font-weight:600;color:var(--text-dim);margin:8px 0 2px;padding-left:2px}
 
+/* 底部外链，沿用 .btn-row .btn 与 .btn.ghost 的尺寸与配色 */
+.site-footer { display: flex; gap: 8px; margin: 4px 0 8px; }
+.site-footer .site-link {
+  flex: 1;
+  text-align: center;
+  padding: 10px 4px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.site-footer .site-link:active { opacity: .8; }
+
 /* v1.9.40 挂载状态条 */
 .mnt-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .mnt-status { font-size: 15px; font-weight: 600; flex: 1; }

@@ -575,4 +575,15 @@ function applyTheme(t) {
     }
     busy(false);
   };
+  // 底部外链：有 root API 时用 am start 唤起系统浏览器；无 API（外部浏览器预览）时走默认跳转
+  document.querySelectorAll('.site-link').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!detectApi()) return;
+      e.preventDefault();
+      const url = a.href;
+      execCmd(`am start --user 0 -a android.intent.action.VIEW -d '${url}'`)
+        .then((r) => { if (!r.ok) window.open(url, '_blank'); })
+        .catch(() => window.open(url, '_blank'));
+    });
+  });
 })();

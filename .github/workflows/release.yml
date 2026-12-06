@@ -1,0 +1,40 @@
+name: Release
+
+# 仅在推送 v* 标签时触发，日常提交与合并都不会运行，不占用 Actions 时长配额。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 以仓库根目录作为模块根打包。module.prop 必须位于 zip 根目录，
+      # 多一层父目录会导致 KernelSU / APatch / Magisk 判定为无效模块。
+      - name: 打包模块
+        run: |
+          set -euo pipefail
+          OUT="miui14-art-manager-${GITHUB_REF_NAME}.zip"
+          shopt -s dotglob
+          zip -r "$OUT" * \
+            -x '.git/*' '.github/*' '_tools/*' '.gitattributes'
+          echo "产物: $OUT ($(du -h "$OUT" | cut -f1))"
+          # 硬校验：zip 根目录必须能直接看到 module.prop
+          unzip -Z1 "$OUT" | grep -qx 'module.prop'
+          echo "校验通过：module.prop 位于 zip 根目录"
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "miui14-art-manager-${GITHUB_REF_NAME}.zip" \
+            --title "miui14美化模块 ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --latest
